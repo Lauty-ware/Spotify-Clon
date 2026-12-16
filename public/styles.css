@@ -1,0 +1,459 @@
+/* public/styles.css */
+:root {
+    --bg-black: #000000;
+    --bg-dark: #121212;
+    --bg-card: #181818;
+    --bg-card-hover: #282828;
+    --spotify-green: #1db954;
+    --spotify-green-hover: #1ed760;
+    --text-primary: #ffffff;
+    --text-secondary: #b3b3b3;
+    --border-subtle: rgba(255, 255, 255, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: var(--bg-black);
+    color: var(--text-primary);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* --- Layout Principal --- */
+.app-layout {
+    display: flex;
+    flex: 1;
+    gap: 8px;
+    padding: 8px 8px 0 8px;
+    height: calc(100vh - 90px);
+}
+
+/* --- Sidebar --- */
+.sidebar {
+    width: 260px;
+    background-color: var(--bg-dark);
+    border-radius: 8px;
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.sidebar h2 {
+    font-size: 1.2rem;
+    letter-spacing: -0.5px;
+    margin-bottom: 4px;
+}
+
+.nav-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    text-align: left;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 10px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+    color: var(--text-primary);
+    background-color: var(--bg-card-hover);
+}
+
+.primary-btn {
+    background-color: var(--spotify-green);
+    color: #000000;
+    border: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 10px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.primary-btn:hover {
+    background-color: var(--spotify-green-hover);
+    transform: scale(1.02);
+}
+
+/* --- Sección Playlists --- */
+.playlist-section {
+    margin-top: 12px;
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.playlist-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.playlist-header h3 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-secondary);
+}
+
+#btn-new-playlist {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 50%;
+    transition: all 0.2s;
+}
+
+#btn-new-playlist:hover {
+    color: var(--text-primary);
+    background-color: var(--bg-card-hover);
+}
+
+#playlist-list {
+    list-style: none;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+#playlist-list li {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    padding: 8px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: color 0.2s, background-color 0.2s;
+}
+
+#playlist-list li:hover {
+    color: var(--text-primary);
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+/* --- Contenido Principal y Grilla --- */
+.main-content {
+    flex: 1;
+    background: linear-gradient(180deg, #222222 0%, var(--bg-dark) 28%);
+    border-radius: 8px;
+    padding: 24px 28px;
+    overflow-y: auto;
+}
+
+.main-content header h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+.songs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.song-card {
+    background-color: var(--bg-card);
+    padding: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    transition: background-color 0.25s ease, transform 0.2s ease;
+    position: relative;
+}
+
+.song-card:hover {
+    background-color: var(--bg-card-hover);
+}
+
+.song-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 14px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+.song-card h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.song-card p {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.add-pl-btn {
+    align-self: flex-start;
+    background-color: rgba(255, 255, 255, 0.08);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-subtle);
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.add-pl-btn:hover {
+    background-color: var(--text-primary);
+    color: var(--bg-black);
+}
+
+/* --- Reproductor Inferior --- */
+.player-bar {
+    height: 90px;
+    background-color: rgba(18, 18, 18, 0.95);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border-subtle);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.now-playing {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 30%;
+    min-width: 180px;
+}
+
+.now-playing img {
+    width: 56px;
+    height: 56px;
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+.now-playing h4 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.now-playing p {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+}
+
+.player-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 40%;
+    max-width: 520px;
+}
+
+.player-controls .buttons {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.player-controls button {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: color 0.15s, transform 0.15s;
+}
+
+.player-controls button:hover {
+    color: var(--text-primary);
+}
+
+#btn-play {
+    background-color: var(--text-primary);
+    color: var(--bg-black);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#btn-play:hover {
+    transform: scale(1.07);
+    color: var(--bg-black);
+}
+
+#seek-bar {
+    width: 100%;
+    height: 4px;
+    accent-color: var(--spotify-green);
+    cursor: pointer;
+}
+
+/* --- Modal de Subida --- */
+dialog#upload-modal {
+    margin: auto;
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 24px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+}
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(4px);
+}
+
+#upload-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+#upload-form h3 {
+    font-size: 1.2rem;
+    margin-bottom: 4px;
+}
+
+#upload-form input[type="text"] {
+    background-color: #2a2a2a;
+    border: 1px solid transparent;
+    color: var(--text-primary);
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+
+#upload-form input[type="text"]:focus {
+    outline: none;
+    border-color: var(--spotify-green);
+}
+
+#upload-form label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+#btn-close-modal {
+    background: transparent;
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+#btn-close-modal:hover {
+    color: var(--text-primary);
+    border-color: var(--text-primary);
+}
+
+/* --- Scrollbars Personalizados --- */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.35);
+}
+
+/* --- Responsive para Móviles --- */
+@media (max-width: 768px) {
+    .app-layout {
+        flex-direction: column;
+        height: calc(100vh - 90px);
+    }
+
+    .sidebar {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        padding: 12px;
+        gap: 8px;
+    }
+
+    .playlist-section {
+        width: 100%;
+        margin-top: 4px;
+        padding-top: 8px;
+        max-height: 90px;
+    }
+
+    #playlist-list {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+
+    .songs-grid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 12px;
+    }
+
+    .now-playing {
+        width: 45%;
+    }
+
+    .player-controls {
+        width: 50%;
+    }
+}
